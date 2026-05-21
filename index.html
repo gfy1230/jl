@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简历编辑器 — 林思远</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- ==================== 左侧：编辑器面板 ==================== -->
+    <aside class="editor-panel" id="editor-panel">
+
+      <div class="editor-header">
+        <h1>简历编辑器</h1>
+        <p class="editor-subtitle">编辑左侧表单，右侧预览实时更新</p>
+        <div class="template-selector">
+          <button type="button" class="btn-template" id="btn-template-classic">经典</button>
+          <button type="button" class="btn-template" id="btn-template-minimalist">简约</button>
+          <button type="button" class="btn-template" id="btn-template-modern">现代</button>
+          <button type="button" class="btn-template" id="btn-template-custom">自定义</button>
+        </div>
+        <div class="custom-panel" id="custom-panel" hidden>
+          <div class="custom-panel-header">自定义模板设置</div>
+          <div class="custom-row">
+            <label for="cfg-primary">主题色</label>
+            <input type="color" id="cfg-primary" value="#2563eb">
+          </div>
+          <div class="custom-row">
+            <label for="cfg-bg">背景色</label>
+            <input type="color" id="cfg-bg" value="#f8fafc">
+          </div>
+          <div class="custom-row">
+            <label for="cfg-header-style">页头风格</label>
+            <select id="cfg-header-style">
+              <option value="gradient">渐变</option>
+              <option value="solid">纯色</option>
+              <option value="bordered">底部边框</option>
+            </select>
+          </div>
+          <div class="custom-row">
+            <label for="cfg-layout">布局</label>
+            <select id="cfg-layout">
+              <option value="two-column-right">两栏（侧栏右）</option>
+              <option value="single-column">单栏</option>
+              <option value="two-column-left">两栏（侧栏左）</option>
+            </select>
+          </div>
+          <div class="custom-row">
+            <label for="cfg-radius">卡片圆角</label>
+            <select id="cfg-radius">
+              <option value="0">直角</option>
+              <option value="4">小圆角</option>
+              <option value="8" selected>中等</option>
+              <option value="12">大圆角</option>
+            </select>
+          </div>
+          <div class="custom-row">
+            <label for="cfg-font-size">字体大小</label>
+            <select id="cfg-font-size">
+              <option value="small">小</option>
+              <option value="normal" selected>中</option>
+              <option value="large">大</option>
+            </select>
+          </div>
+          <div class="custom-row">
+            <label for="cfg-tag-style">标签风格</label>
+            <select id="cfg-tag-style">
+              <option value="filled" selected>填充</option>
+              <option value="outlined">空心</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        AI 简历助手面板
+        未来用途：集成 AI 对话能力，支持自然语言指令修改简历、
+        智能问答、内容生成等。当前仅展示静态 UI 界面。
+      -->
+      <div class="ai-panel" id="ai-panel">
+        <button type="button" class="ai-panel-toggle" id="ai-chat-toggle">
+          <span class="ai-panel-icon">&#x1F916;</span>
+          AI 简历助手
+          <span class="ai-panel-chevron">&#x25BC;</span>
+        </button>
+        <div class="ai-panel-body" id="ai-chat-body" hidden>
+          <div class="ai-chat-messages">
+            <div class="ai-chat-msg ai-chat-msg-bot">
+              <p><strong>你好！我是你的 AI 简历助手。</strong></p>
+              <p>未来我可以帮你：</p>
+              <ul>
+                <li>润色工作经历描述，让表达更专业</li>
+                <li>优化个人简介，突出核心竞争力</li>
+                <li>为项目经历生成亮点总结</li>
+                <li>根据目标职位给出定制化建议</li>
+              </ul>
+              <p class="ai-chat-hint">（AI 功能开发中，敬请期待……）</p>
+            </div>
+          </div>
+          <!--
+            未来用途：输入框和发送按钮将在接入 AI 后端后启用，
+            实现完整的聊天交互。
+          -->
+          <div class="ai-chat-input-row">
+            <input type="text" placeholder="输入消息，询问 AI……" disabled>
+            <button type="button" disabled>发送</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 编辑器表单：所有字段由 editor.js 动态生成 -->
+      <form id="resume-form" autocomplete="off">
+
+        <!-- 基本信息 -->
+        <fieldset id="editor-basics">
+          <legend>基本信息</legend>
+        </fieldset>
+
+        <!-- 工作经历 -->
+        <fieldset id="editor-work">
+          <legend>工作经历</legend>
+          <div class="editor-entry-list" id="editor-work-list"></div>
+          <button type="button" class="btn-add" data-action="add-work">+ 添加工作经历</button>
+        </fieldset>
+
+        <!-- 教育经历 -->
+        <fieldset id="editor-education">
+          <legend>教育经历</legend>
+          <div class="editor-entry-list" id="editor-education-list"></div>
+          <button type="button" class="btn-add" data-action="add-education">+ 添加教育经历</button>
+        </fieldset>
+
+        <!-- 技能 -->
+        <fieldset id="editor-skills">
+          <legend>技能</legend>
+          <div id="editor-skills-list"></div>
+          <button type="button" class="btn-add" data-action="add-skill">+ 添加技能组</button>
+        </fieldset>
+
+        <!-- 语言能力 -->
+        <fieldset id="editor-languages">
+          <legend>语言能力</legend>
+          <div id="editor-languages-list"></div>
+          <button type="button" class="btn-add" data-action="add-language">+ 添加语言</button>
+        </fieldset>
+
+        <!-- 项目经验 -->
+        <fieldset id="editor-projects">
+          <legend>项目经验</legend>
+          <div class="editor-entry-list" id="editor-projects-list"></div>
+          <button type="button" class="btn-add" data-action="add-project">+ 添加项目</button>
+        </fieldset>
+
+      </form>
+
+      <!-- 导出工具栏 -->
+      <div class="editor-toolbar">
+        <button type="button" class="btn-export" id="btn-export-pdf">
+          &#x1F4C4; 导出PDF / 打印
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== 右侧：简历预览面板 ==================== -->
+    <main class="preview-panel" id="preview-panel">
+      <div class="preview-scroll">
+
+        <header id="header">
+          <div class="container">
+            <h1 id="name"></h1>
+            <p id="label"></p>
+            <address id="contact"></address>
+            <p id="summary"></p>
+          </div>
+        </header>
+
+        <div class="container preview-body">
+          <div class="main-content">
+            <section id="work">
+              <h2>工作经历</h2>
+              <div id="work-list"></div>
+            </section>
+
+            <section id="education">
+              <h2>教育经历</h2>
+              <div id="education-list"></div>
+            </section>
+
+            <section id="projects">
+              <h2>项目经验</h2>
+              <div id="projects-list"></div>
+            </section>
+          </div>
+
+          <aside>
+            <section id="skills">
+              <h2>技能</h2>
+              <div id="skills-list"></div>
+            </section>
+
+            <section id="languages">
+              <h2>语言能力</h2>
+              <div id="languages-list"></div>
+            </section>
+          </aside>
+        </div>
+
+        <footer>
+          <div class="container">
+            <p id="load-status">数据加载中……</p>
+          </div>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- JS 加载顺序：模板配置 → 渲染器 → 分页 → AI模块 → 编辑器 → 主控制器 -->
+  <script src="js/templates.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/pagination.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

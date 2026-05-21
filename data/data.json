@@ -1,0 +1,131 @@
+{
+  "basics": {
+    "name": "林思远",
+    "label": "全栈工程师",
+    "photo": "",
+    "email": "siyuan.lin@example.com",
+    "phone": "+86 138-0000-1234",
+    "summary": "拥有 6 年 Web 全栈开发经验，擅长 React / Vue 前端生态与 Node.js / Python 后端服务搭建。主导过多个从 0 到 1 的 B 端产品落地，对代码质量、工程化与团队协作有持续追求。",
+    "location": {
+      "city": "杭州",
+      "region": "浙江"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "url": "https://github.com/siyuanlin",
+        "username": "siyuanlin"
+      },
+      {
+        "network": "LinkedIn",
+        "url": "https://linkedin.com/in/siyuanlin",
+        "username": "siyuanlin"
+      },
+      {
+        "network": "个人博客",
+        "url": "https://siyuan.dev",
+        "username": "siyuan.dev"
+      }
+    ]
+  },
+  "work": [
+    {
+      "company": "星辰科技有限公司",
+      "position": "高级前端工程师",
+      "startDate": "2022-03",
+      "endDate": "至今",
+      "summary": "负责公司核心 SaaS 产品的前端架构设计与团队技术建设。",
+      "highlights": [
+        "主导前端微服务架构迁移，将巨石应用拆分为 5 个独立子应用，首屏加载时间降低 40%",
+        "搭建组件库与设计系统，覆盖 60+ 业务组件，团队成员开发效率提升 30%",
+        "引入 Playwright 端到端测试体系，线上缺陷率下降 25%"
+      ]
+    },
+    {
+      "company": "云端互动科技有限公司",
+      "position": "前端工程师",
+      "startDate": "2019-07",
+      "endDate": "2022-02",
+      "summary": "参与电商中台与数据可视化平台的研发。",
+      "highlights": [
+        "基于 React + TypeScript 重构订单管理模块，代码可维护性显著提升",
+        "使用 ECharts 与 AntV 搭建实时数据大屏，支撑双十一期间 100w+ 并发数据展示",
+        "输出团队前端编码规范与 Code Review 流程文档"
+      ]
+    },
+    {
+      "company": "蓝鲸软件有限公司",
+      "position": "初级全栈工程师",
+      "startDate": "2017-08",
+      "endDate": "2019-06",
+      "summary": "负责企业内部管理系统与小程序开发。",
+      "highlights": [
+        "独立完成基于 Python Flask + Vue 的 OA 系统开发",
+        "开发微信小程序「蓝鲸助手」，累计用户 5 万+"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "浙江大学",
+      "area": "计算机科学与技术",
+      "degree": "硕士",
+      "startDate": "2015-09",
+      "endDate": "2017-06",
+      "gpa": "3.82 / 4.0"
+    },
+    {
+      "institution": "华中科技大学",
+      "area": "软件工程",
+      "degree": "学士",
+      "startDate": "2011-09",
+      "endDate": "2015-06",
+      "gpa": "3.65 / 4.0"
+    }
+  ],
+  "skills": [
+    {
+      "name": "前端",
+      "level": "精通",
+      "keywords": ["JavaScript", "TypeScript", "React", "Vue 3", "Next.js", "Tailwind CSS", "Webpack", "Vite"]
+    },
+    {
+      "name": "后端",
+      "level": "熟练",
+      "keywords": ["Node.js", "Express", "Python", "Flask", "MySQL", "MongoDB", "Redis"]
+    },
+    {
+      "name": "工程化",
+      "level": "熟练",
+      "keywords": ["Git", "Docker", "CI/CD", "Jest", "Playwright", "Nginx", "Linux"]
+    }
+  ],
+  "languages": [
+    { "name": "中文", "proficiency": "母语" },
+    { "name": "英语", "proficiency": "流利 (CET-6, 可技术交流)" }
+  ],
+  "projects": [
+    {
+      "name": "星图低代码平台",
+      "description": "面向内部运营人员的可视化页面搭建平台，支持拖拽生成营销活动页与数据报表。",
+      "role": "前端负责人",
+      "url": "https://github.com/siyuanlin/starmap",
+      "highlights": [
+        "基于 React + Zustand 设计组件模型与渲染引擎",
+        "实现 JSON Schema 驱动的动态表单配置，支持 20+ 常用展示组件",
+        "发布首月覆盖 80% 的运营需求，减少重复开发工作量约 50%"
+      ]
+    },
+    {
+      "name": "DevMetrics",
+      "description": "一个开源的研发效能度量工具，支持 Git 仓库代码统计、团队贡献度分析与趋势预测。",
+      "role": "独立开发",
+      "url": "https://github.com/siyuanlin/devmetrics",
+      "highlights": [
+        "使用 Python FastAPI 构建后端 API，Redis 缓存热点数据",
+        "前端基于 Vue 3 + ECharts 实现多维度的可视化面板",
+        "GitHub 获 1.2k Stars，被多家中小型团队采用"
+      ]
+    }
+  ]
+}

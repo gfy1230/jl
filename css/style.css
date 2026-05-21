@@ -1,0 +1,1650 @@
+/* ===================== Reset & Base ===================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* 预览面板主题色 */
+  --color-primary: #2563eb;
+  --color-primary-light: #dbeafe;
+  --color-text: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-border: #e2e8f0;
+  --color-bg: #f8fafc;
+  --color-card: #ffffff;
+  --color-tag-bg: #eff6ff;
+  --color-tag-text: #1d4ed8;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  /* 编辑器面板主题色 */
+  --editor-width: 420px;
+  --color-editor-bg: #f1f5f9;
+  --color-editor-card: #ffffff;
+  --color-editor-border: #cbd5e1;
+  --color-editor-focus: #2563eb;
+
+  /* AI 主题色 */
+  --color-ai: #7c3aed;
+  --color-ai-light: #f5f3ff;
+  --color-ai-border: #ddd6fe;
+
+  --gap: 1.5rem;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: #e2e8f0;
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ===================== Application Layout ===================== */
+
+.app-layout {
+  display: grid;
+  grid-template-columns: var(--editor-width) 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===================== Editor Panel (Left) ===================== */
+
+.editor-panel {
+  background: var(--color-editor-bg);
+  border-right: 1px solid var(--color-editor-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100vh;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.editor-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.editor-header h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.15rem;
+}
+
+.editor-subtitle {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+/* ===================== Editor Toolbar ===================== */
+
+.editor-toolbar {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.btn-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.btn-export:hover {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-export:active {
+  transform: translateY(0);
+}
+
+/* ===================== AI Chat Panel ===================== */
+
+.ai-panel {
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--color-ai-border);
+  background: var(--color-card);
+}
+
+.ai-panel-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ai);
+  background: var(--color-ai-light);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.ai-panel-toggle:hover {
+  background: #ede9fe;
+}
+
+.ai-panel-toggle.ai-open {
+  border-bottom: 1px solid var(--color-ai-border);
+}
+
+.ai-panel-icon {
+  font-size: 1.1rem;
+}
+
+.ai-panel-chevron {
+  margin-left: auto;
+  font-size: 0.7rem;
+  transition: transform 0.2s;
+}
+
+.ai-panel-toggle.ai-open .ai-panel-chevron {
+  transform: rotate(180deg);
+}
+
+.ai-panel-body {
+  padding: 0.75rem;
+  background: var(--color-card);
+}
+
+.ai-chat-messages {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 0.5rem;
+}
+
+.ai-chat-msg {
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.ai-chat-msg-bot {
+  background: var(--color-ai-light);
+}
+
+.ai-chat-msg ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.3rem 0;
+}
+
+.ai-chat-msg ul li::before {
+  content: "\2022";
+  color: var(--color-ai);
+  margin-right: 0.4rem;
+}
+
+.ai-chat-hint {
+  font-style: italic;
+  color: #a78bfa;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+}
+
+.ai-chat-input-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.ai-chat-input-row input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+  border: 1px solid var(--color-editor-border);
+  border-radius: 4px;
+  font-family: inherit;
+  background: var(--color-bg);
+}
+
+.ai-chat-input-row button {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  background: var(--color-ai);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.ai-chat-input-row input:disabled,
+.ai-chat-input-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===================== Form Styles ===================== */
+
+#resume-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+fieldset {
+  border: 1px solid var(--color-editor-border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  background: var(--color-editor-card);
+}
+
+legend {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  padding: 0 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+/* ===================== Editor Fields ===================== */
+
+.editor-field {
+  margin-bottom: 0.6rem;
+}
+
+.editor-field:last-child {
+  margin-bottom: 0;
+}
+
+.editor-field label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.01em;
+}
+
+.editor-field input[type="text"],
+.editor-field input[type="email"],
+.editor-field input[type="url"] {
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.84rem;
+  font-family: inherit;
+  border: 1px solid var(--color-editor-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.editor-field input:focus {
+  outline: none;
+  border-color: var(--color-editor-focus);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.editor-field textarea {
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.84rem;
+  font-family: inherit;
+  border: 1px solid var(--color-editor-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-text);
+  resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.editor-field textarea:focus {
+  outline: none;
+  border-color: var(--color-editor-focus);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Two fields in one row */
+.editor-field-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.editor-field-row .editor-field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* ===================== Editor Entry Cards ===================== */
+
+.editor-entry {
+  background: #f8fafc;
+  border: 1px solid var(--color-editor-border);
+  border-radius: 6px;
+  padding: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.editor-entry:last-child {
+  margin-bottom: 0;
+}
+
+.editor-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-editor-border);
+}
+
+.editor-entry-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ===================== Buttons ===================== */
+
+.btn-add {
+  display: block;
+  width: 100%;
+  padding: 0.45rem;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  background: transparent;
+  border: 1px dashed var(--color-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-add:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.btn-remove {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #dc2626;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.btn-remove:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/*
+  AI 润色按钮（当前禁用）
+  未来用途：解除 disabled 后，点击调用 polishText() 函数，
+  将对应文本发送到 AI API 进行智能润色。
+*/
+.btn-ai-polish {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #7c3aed;
+  background: var(--color-ai-light);
+  border: 1px solid var(--color-ai-border);
+  border-radius: 4px;
+  cursor: not-allowed;
+  font-family: inherit;
+  transition: opacity 0.15s;
+  opacity: 0.6;
+}
+
+.btn-ai-polish:disabled {
+  pointer-events: none;
+}
+
+.btn-ai-polish-sm {
+  padding: 0.1rem 0.35rem;
+  font-size: 0.7rem;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+/* Highlight row controls */
+.highlight-row {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.highlight-row input {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  border: 1px solid var(--color-editor-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-text);
+  transition: border-color 0.15s;
+}
+
+.highlight-row input:focus {
+  outline: none;
+  border-color: var(--color-editor-focus);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.btn-remove-highlight {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, background 0.15s;
+}
+
+.btn-remove-highlight:hover {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.btn-add-inline {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  background: transparent;
+  border: 1px dashed var(--color-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+  margin-top: 0.2rem;
+}
+
+.btn-add-inline:hover {
+  background: var(--color-primary-light);
+}
+
+/* ===================== Preview Panel (Right) ===================== */
+
+.preview-panel {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100vh;
+  background: var(--color-bg);
+}
+
+.preview-scroll {
+  /* Inner wrapper for preview content, inherits all original styles */
+}
+
+/* ===================== Container ===================== */
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--gap);
+}
+
+.preview-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--gap);
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  align-items: start;
+}
+
+/* ===================== Header ===================== */
+
+#header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #1e40af 100%);
+  color: #fff;
+  padding: 2.5rem 0 2rem;
+  text-align: center;
+}
+
+#header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.25rem;
+}
+
+#header #label {
+  font-size: 1.05rem;
+  opacity: 0.9;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+
+#header #contact {
+  font-style: normal;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+#header #contact a,
+#header #contact span {
+  color: inherit;
+  text-decoration: none;
+}
+
+#header #contact a:hover {
+  text-decoration: underline;
+}
+
+#header .contact-sep {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+#header #summary {
+  max-width: 640px;
+  margin: 1rem auto 0;
+  font-size: 0.92rem;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+/* ===================== Main Content ===================== */
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  position: sticky;
+  top: 1rem;
+}
+
+/* ===================== Sections ===================== */
+
+section {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  page-break-inside: avoid;
+}
+
+section h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-border);
+  margin-bottom: 1rem;
+  letter-spacing: 0.01em;
+}
+
+aside section h2 {
+  font-size: 1.05rem;
+}
+
+/* ===================== Entry (Work / Education / Project) ===================== */
+
+.entry {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.entry:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.entry:first-of-type {
+  padding-top: 0;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.entry-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.entry-header h3 a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.entry-header h3 a:hover {
+  text-decoration: underline;
+}
+
+.entry-meta {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.entry-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.entry-summary {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.entry-gpa {
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.entry ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.4rem;
+}
+
+.entry ul li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.entry ul li::before {
+  content: "\2022";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+/* ===================== Skills Tags ===================== */
+
+.skill-group {
+  margin-bottom: 1rem;
+}
+
+.skill-group:last-child {
+  margin-bottom: 0;
+}
+
+.skill-group h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.skill-group h4 small {
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  margin-left: 0.4rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ===================== Languages ===================== */
+
+.lang-item {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.lang-item:last-child {
+  margin-bottom: 0;
+}
+
+.lang-item strong {
+  color: var(--color-text);
+}
+
+/* ===================== Empty State ===================== */
+
+.empty {
+  color: var(--color-text-secondary);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* ===================== Footer ===================== */
+
+footer {
+  text-align: center;
+  padding: 1rem var(--gap) 2rem;
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+}
+
+/* ===================== Responsive ===================== */
+
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .editor-panel {
+    height: auto;
+    max-height: 45vh;
+    border-right: none;
+    border-bottom: 2px solid var(--color-editor-border);
+  }
+
+  .preview-panel {
+    height: auto;
+    min-height: 55vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .preview-body {
+    grid-template-columns: 1fr;
+    padding-top: 1.5rem;
+  }
+
+  aside {
+    position: static;
+  }
+
+  #header h1 {
+    font-size: 1.6rem;
+  }
+
+  section {
+    padding: 1.25rem;
+  }
+
+  .editor-field-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gap: 1rem;
+    --editor-width: 100%;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  #header {
+    padding: 1.5rem 0 1.25rem;
+  }
+
+  #header h1 {
+    font-size: 1.4rem;
+  }
+
+  #header #contact {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+  }
+
+  #header .contact-sep {
+    display: none;
+  }
+
+  .entry-header {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .editor-panel {
+    max-height: 40vh;
+  }
+}
+
+/* ===================== Print ===================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  :root {
+    --color-bg: #ffffff;
+    --color-card: #ffffff;
+    --color-border: #cccccc;
+    --color-primary: #1a1a1a;
+    --color-text: #1a1a1a;
+    --color-text-secondary: #555555;
+    --color-tag-bg: #eeeeee;
+    --color-tag-text: #333333;
+    font-size: 11pt;
+  }
+
+  body {
+    background: #fff;
+    overflow: visible;
+    height: auto;
+  }
+
+  /* 打印时隐藏整个编辑器面板（含所有按钮、AI面板、导出按钮） */
+  .editor-panel {
+    display: none !important;
+  }
+
+  .app-layout {
+    grid-template-columns: 1fr;
+    display: block;
+    width: 100%;
+  }
+
+  /* 预览面板撑满 A4 纸面 */
+  .preview-panel {
+    height: auto;
+    overflow: visible;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  #header {
+    background: none !important;
+    color: var(--color-text);
+    padding: 0 0 1rem;
+    border-bottom: 2px solid #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #header #contact,
+  #header #contact a,
+  #header #label,
+  #header #summary {
+    color: var(--color-text-secondary);
+  }
+
+  #header .contact-sep {
+    color: #999;
+  }
+
+  #header #name {
+    color: #000;
+  }
+
+  #header #label {
+    color: #333;
+  }
+
+  .preview-body {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0;
+    max-width: 100%;
+  }
+
+  section {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    padding: 0.8rem;
+    break-inside: avoid;
+  }
+
+  section h2 {
+    color: #000;
+    border-bottom-color: #000;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .entry {
+    padding: 0.4rem 0;
+    break-inside: avoid;
+  }
+
+  .tag {
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+  }
+
+  aside {
+    position: static;
+  }
+
+  footer {
+    display: none;
+  }
+}
+
+/* ===================== Template Selector ===================== */
+
+.template-selector {
+  display: flex;
+  gap: 0.35rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.btn-template {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--color-text-secondary);
+  background: var(--color-editor-card);
+  border: 1px solid var(--color-editor-border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-template:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-template.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* ===================== Page Break Marker (Preview) ===================== */
+
+.page-break-marker {
+  text-align: center;
+  padding: 1rem 0;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  border-top: 1px dashed #cbd5e1;
+  border-bottom: 1px dashed #cbd5e1;
+  margin: 0.5rem 0;
+  letter-spacing: 0.1em;
+  user-select: none;
+}
+
+/* ===================== Photo (Modern Template) ===================== */
+
+.photo-wrap {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.photo-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.photo-placeholder {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #334155;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border: 3px solid #475569;
+}
+
+/* ===================== Template: Classic (default, 两栏右侧栏) ===================== */
+
+.template-classic #header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #1e40af 100%);
+  color: #fff;
+}
+
+.template-classic .preview-body {
+  grid-template-columns: 2fr 1fr;
+}
+
+/* ===================== Template: Minimalist (单栏极简) ===================== */
+
+.template-minimalist {
+  --color-primary: #1a1a1a;
+  --color-bg: #ffffff;
+}
+
+.template-minimalist #header {
+  background: #fff;
+  color: #1a1a1a;
+  padding: 2.5rem 0 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.template-minimalist #header h1 {
+  font-size: 2.2rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: #111;
+}
+
+.template-minimalist #header #label {
+  font-size: 0.95rem;
+  color: #666;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.template-minimalist #header #contact {
+  justify-content: flex-start;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.template-minimalist #header #contact a,
+.template-minimalist #header #contact span {
+  color: #666;
+}
+
+.template-minimalist #header .contact-sep {
+  color: #ccc;
+}
+
+.template-minimalist #header #summary {
+  text-align: left;
+  max-width: 100%;
+  color: #555;
+  font-size: 0.88rem;
+  opacity: 1;
+  margin-top: 0.75rem;
+}
+
+.template-minimalist .preview-body {
+  grid-template-columns: 1fr;
+  padding-top: 1.5rem;
+}
+
+.template-minimalist section {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #eee;
+  page-break-inside: avoid;
+}
+
+.template-minimalist section:last-child {
+  border-bottom: none;
+}
+
+.template-minimalist section h2 {
+  color: #111;
+  border-bottom: 1px solid #111;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.template-minimalist .entry {
+  border-bottom: none;
+  padding: 0.5rem 0;
+}
+
+.template-minimalist .entry-header h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.template-minimalist .entry-header h3 a {
+  color: #1a1a1a;
+}
+
+.template-minimalist .entry-meta {
+  font-size: 0.78rem;
+  color: #999;
+}
+
+.template-minimalist .entry-subtitle {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.template-minimalist .entry ul li {
+  color: #555;
+}
+
+.template-minimalist .entry ul li::before {
+  color: #555;
+}
+
+.template-minimalist .tag {
+  background: transparent;
+  border: 1px solid #ccc;
+  color: #555;
+  border-radius: 2px;
+  font-size: 0.76rem;
+  padding: 0.15rem 0.5rem;
+}
+
+.template-minimalist .skill-group h4 {
+  font-size: 0.88rem;
+  color: #1a1a1a;
+}
+
+.template-minimalist .skill-group h4 small {
+  color: #999;
+}
+
+.template-minimalist .lang-item {
+  color: #555;
+}
+
+.template-minimalist .lang-item strong {
+  color: #1a1a1a;
+}
+
+.template-minimalist .empty {
+  color: #bbb;
+}
+
+.template-minimalist aside {
+  position: static;
+}
+
+/* ===================== Template: Modern (两栏左侧栏 + 深色侧栏) ===================== */
+
+.template-modern {
+  --color-primary: #0ea5e9;
+  --color-bg: #f1f5f9;
+  --color-card: #ffffff;
+}
+
+.template-modern #header {
+  background: #fff;
+  color: #0f172a;
+  padding: 2.5rem 0 1.5rem;
+  text-align: left;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.template-modern #header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.01em;
+}
+
+.template-modern #header #label {
+  font-size: 1rem;
+  color: var(--color-primary);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.template-modern #header #contact {
+  justify-content: flex-start;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.template-modern #header #contact a,
+.template-modern #header #contact span {
+  color: #64748b;
+}
+
+.template-modern #header .contact-sep {
+  color: #cbd5e1;
+}
+
+.template-modern #header #summary {
+  text-align: left;
+  max-width: 100%;
+  color: #475569;
+  font-size: 0.9rem;
+  opacity: 1;
+  margin-top: 0.75rem;
+}
+
+.template-modern .preview-body {
+  grid-template-columns: 1fr 2fr;
+  gap: 1.75rem;
+  padding-top: 1.75rem;
+  align-items: start;
+}
+
+.template-modern aside {
+  position: sticky;
+  top: 1rem;
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.template-modern aside section {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  page-break-inside: avoid;
+}
+
+.template-modern aside section:last-child {
+  margin-bottom: 0;
+}
+
+.template-modern aside section h2 {
+  color: #38bdf8;
+  border-bottom: 1px solid #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.template-modern aside .skill-group h4 {
+  color: #e2e8f0;
+  font-size: 0.85rem;
+}
+
+.template-modern aside .skill-group h4 small {
+  color: #94a3b8;
+}
+
+.template-modern aside .tag {
+  background: #334155;
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 3px;
+  font-weight: 400;
+}
+
+.template-modern aside .lang-item {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.template-modern aside .lang-item strong {
+  color: #e2e8f0;
+}
+
+.template-modern aside .empty {
+  color: #64748b;
+}
+
+.template-modern .main-content section {
+  background: var(--color-card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.template-modern .main-content section h2 {
+  color: #0f172a;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.template-modern .entry-header h3 {
+  color: #0f172a;
+}
+
+.template-modern .entry-header h3 a {
+  color: var(--color-primary);
+}
+
+.template-modern .entry-meta {
+  color: #94a3b8;
+}
+
+.template-modern .entry-subtitle {
+  color: #64748b;
+}
+
+.template-modern .entry ul li {
+  color: #475569;
+}
+
+.template-modern .entry ul li::before {
+  color: var(--color-primary);
+}
+
+.template-modern .tag {
+  background: #f0f9ff;
+  color: #0369a1;
+}
+
+/* ===================== Print (模板通用打印适配) ===================== */
+
+@media print {
+  .template-classic .preview-body {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .template-minimalist .preview-body {
+    grid-template-columns: 1fr;
+  }
+
+  .template-minimalist #header {
+    background: none !important;
+    color: var(--color-text);
+    border-bottom: 2px solid #000;
+  }
+
+  .template-modern .preview-body {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .template-modern #header {
+    background: none !important;
+    color: var(--color-text);
+    border-bottom: 2px solid #000;
+  }
+
+  .template-modern aside {
+    background: none !important;
+    color: var(--color-text-secondary);
+    border: 1px solid #ddd;
+    padding: 0.8rem;
+  }
+
+  .template-modern aside section h2 {
+    color: #000;
+  }
+
+  .template-modern aside .skill-group h4,
+  .template-modern aside .lang-item strong {
+    color: #000;
+  }
+
+  .template-modern aside .tag {
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+    color: #333;
+  }
+
+  .template-modern aside .lang-item {
+    color: #555;
+  }
+
+  .page-break-marker {
+    display: none;
+  }
+}
+
+/* ===================== Custom Panel ===================== */
+
+.custom-panel {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: var(--color-editor-card);
+  border: 1px solid var(--color-editor-border);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.custom-panel-header {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.6rem;
+  text-align: center;
+}
+
+.custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+  gap: 0.5rem;
+}
+
+.custom-row:last-child {
+  margin-bottom: 0;
+}
+
+.custom-row label {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.custom-row input[type="color"] {
+  width: 36px;
+  height: 28px;
+  padding: 1px;
+  border: 1px solid var(--color-editor-border);
+  border-radius: 3px;
+  cursor: pointer;
+  background: none;
+}
+
+.custom-row select {
+  flex: 1;
+  max-width: 160px;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.76rem;
+  font-family: inherit;
+  border: 1px solid var(--color-editor-border);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* ===================== Custom Template: data-* 动态样式 ===================== */
+
+.template-custom #header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #1e40af 100%);
+  color: #fff;
+  padding: 2.5rem 0 2rem;
+  text-align: center;
+}
+
+.template-custom #header #contact,
+.template-custom #header #contact a {
+  color: inherit;
+}
+
+.template-custom #header .contact-sep {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.template-custom #header #summary {
+  opacity: 0.85;
+}
+
+.template-custom #header #label {
+  opacity: 0.9;
+}
+
+.template-custom #header #contact {
+  opacity: 0.85;
+}
+
+/* 页头风格：纯色 */
+.template-custom[data-header-style="solid"] #header {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* 页头风格：底部边框 */
+.template-custom[data-header-style="bordered"] #header {
+  background: #fff;
+  color: var(--color-text);
+  border-bottom: 3px solid var(--color-primary);
+  padding: 2.2rem 0 1.5rem;
+}
+
+.template-custom[data-header-style="bordered"] #header #name {
+  color: var(--color-text);
+}
+
+.template-custom[data-header-style="bordered"] #header #label {
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+.template-custom[data-header-style="bordered"] #header #contact,
+.template-custom[data-header-style="bordered"] #header #contact a,
+.template-custom[data-header-style="bordered"] #header #contact span {
+  color: var(--color-text-secondary);
+}
+
+.template-custom[data-header-style="bordered"] #header #summary {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.template-custom[data-header-style="bordered"] #header .contact-sep {
+  color: #cbd5e1;
+}
+
+/* 标签风格：空心 */
+.template-custom[data-tag-style="outlined"] .tag {
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 字体缩放 */
+.template-custom[data-font-scale="small"] {
+  --font-scale: 0.9;
+}
+
+.template-custom[data-font-scale="large"] {
+  --font-scale: 1.1;
+}
+
+.template-custom .preview-body {
+  font-size: calc(0.94rem * var(--font-scale, 1));
+}
+
+.template-custom #header h1 {
+  font-size: calc(2rem * var(--font-scale, 1));
+}
+
+.template-custom section h2 {
+  font-size: calc(1.15rem * var(--font-scale, 1));
+}
+
+.template-custom aside section h2 {
+  font-size: calc(1.05rem * var(--font-scale, 1));
+}
+
+/* 圆角变量已被 applyCustomStyles 注入 --radius，基样中已用 var(--radius) 故无需额外规则 */
+
+/* ===================== Custom Template Print ===================== */
+
+@media print {
+  .template-custom[data-header-style="gradient"] #header,
+  .template-custom[data-header-style="solid"] #header {
+    background: none !important;
+    color: var(--color-text);
+    border-bottom: 2px solid #000;
+  }
+
+  .template-custom[data-header-style="bordered"] #header {
+    background: none !important;
+    color: var(--color-text);
+  }
+
+  .template-custom[data-header-style="gradient"] #header #name,
+  .template-custom[data-header-style="solid"] #header #name,
+  .template-custom[data-header-style="bordered"] #header #name {
+    color: #000;
+  }
+
+  .template-custom[data-header-style="gradient"] #header #contact,
+  .template-custom[data-header-style="solid"] #header #contact,
+  .template-custom[data-header-style="bordered"] #header #contact,
+  .template-custom[data-header-style="gradient"] #header #contact a,
+  .template-custom[data-header-style="solid"] #header #contact a,
+  .template-custom[data-header-style="bordered"] #header #contact a,
+  .template-custom[data-header-style="gradient"] #header #label,
+  .template-custom[data-header-style="solid"] #header #label,
+  .template-custom[data-header-style="bordered"] #header #label,
+  .template-custom[data-header-style="gradient"] #header #summary,
+  .template-custom[data-header-style="solid"] #header #summary,
+  .template-custom[data-header-style="bordered"] #header #summary {
+    color: var(--color-text-secondary);
+  }
+}
